@@ -1,0 +1,1031 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover Philippines | Gallery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+    radial-gradient(circle at 10% 20%,rgba(244,180,0,.12),transparent 25%),
+    radial-gradient(circle at 90% 80%,rgba(0,0,0,.08),transparent 30%),
+    #f5f5f5;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* FLOATING BACKGROUND */
+
+.bg-orb{
+    position:fixed;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:.15;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.orb1{
+    background:#f4b400;
+    top:10%;
+    left:-100px;
+    animation:orbMove1 12s ease-in-out infinite alternate;
+}
+
+.orb2{
+    background:#111;
+    right:-100px;
+    bottom:5%;
+    animation:orbMove2 14s ease-in-out infinite alternate;
+}
+
+@keyframes orbMove1{
+    to{transform:translate(250px,150px);}
+}
+
+@keyframes orbMove2{
+    to{transform:translate(-250px,-130px);}
+}
+
+/* NAVIGATION BAR */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    width:100%;
+    height:70px;
+    padding:0 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#111;
+    box-shadow:0 5px 25px rgba(0,0,0,.25);
+    z-index:9999;
+    animation:navDrop .8s ease both;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:.3s;
+}
+
+.logo img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+    transition:.4s;
+}
+
+.logo:hover img{
+    transform:rotate(-8deg) scale(1.1);
+}
+
+.logo-text{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:8px;
+    line-height:1;
+    white-space:nowrap;
+}
+
+.logo-text .discover{
+    color:#fff;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.logo-text .philippines{
+    color:#f4b400;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul a{
+    position:relative;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    white-space:nowrap;
+    transition:.3s;
+}
+
+nav ul a:hover,
+nav ul a.active{
+    color:#f4b400;
+}
+
+nav ul a::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-7px;
+    width:0;
+    height:2px;
+    background:#f4b400;
+    transform:translateX(-50%);
+    transition:.35s;
+}
+
+nav ul a:hover::after,
+nav ul a.active::after{
+    width:100%;
+}
+
+@keyframes navDrop{
+    from{
+        transform:translateY(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* HERO WITH BACKGROUND VIDEO */
+
+header{
+    position:relative;
+    height:65vh;
+    min-height:450px;
+    max-height:650px;
+    margin-top:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    background:#111;
+}
+
+/* VIDEO LOCATION */
+
+.hero-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    z-index:0;
+}
+
+/* DARK VIDEO OVERLAY */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        rgba(0,0,0,.50),
+        rgba(0,0,0,.70)
+    );
+    z-index:1;
+}
+
+/* SHINING EFFECT */
+
+header::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,.10) 45%,
+        transparent 70%
+    );
+    transform:translateX(-100%);
+    animation:shine 6s ease-in-out infinite;
+    z-index:3;
+    pointer-events:none;
+}
+
+.hero{
+    position:relative;
+    z-index:2;
+    max-width:950px;
+    padding:30px;
+    animation:heroContent 1.1s ease both;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,75px);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    animation:titleGlow 3s ease-in-out infinite alternate;
+}
+
+.hero h1 span{
+    color:#f4b400;
+}
+
+.hero p{
+    margin:20px auto;
+    max-width:700px;
+    font-size:17px;
+    line-height:1.8;
+}
+
+@keyframes heroContent{
+    from{
+        opacity:0;
+        transform:translateY(45px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes titleGlow{
+    to{text-shadow:0 0 28px rgba(244,180,0,.65);}
+}
+
+@keyframes shine{
+    0%,55%{transform:translateX(-100%);}
+    75%,100%{transform:translateX(100%);}
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    padding:65px 20px 25px;
+}
+
+.section-title h2{
+    display:inline-block;
+    font-size:38px;
+    color:#222;
+}
+
+.section-title h2 span{
+    color:#d99d00;
+}
+
+.section-title h2::after{
+    content:"";
+    display:block;
+    width:80px;
+    height:4px;
+    margin:10px auto;
+    background:#f4b400;
+    border-radius:10px;
+}
+
+.section-title p{
+    color:#666;
+    font-size:15px;
+}
+
+/* FILTER BUTTONS */
+
+.filter-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 20px 35px;
+}
+
+.filter-btn{
+    border:none;
+    background:white;
+    color:#333;
+    padding:11px 24px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:#f4b400;
+    color:#111;
+    transform:translateY(-4px);
+}
+
+/* GALLERY GRID */
+
+.gallery{
+    max-width:1300px;
+    margin:auto;
+    padding:10px 25px 80px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.gallery-item{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+    border-radius:15px;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .6s,transform .6s,box-shadow .4s;
+}
+
+.gallery-item.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.gallery-item:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 35px rgba(0,0,0,.2);
+}
+
+.gallery-item.hide{
+    display:none;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.6s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.12);
+}
+
+.gallery-overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:35px 18px 18px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.85));
+    transition:.4s;
+}
+
+.gallery-overlay h3{
+    font-size:18px;
+    margin-bottom:4px;
+}
+
+.gallery-overlay p{
+    font-size:12px;
+    color:#f4b400;
+    font-weight:600;
+}
+
+/* IMAGE POPUP */
+
+.lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:rgba(0,0,0,.93);
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.lightbox-content{
+    position:relative;
+    max-width:900px;
+    width:100%;
+    text-align:center;
+    animation:popup .35s ease;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:75vh;
+    border-radius:12px;
+    object-fit:contain;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+.lightbox h3{
+    color:#f4b400;
+    margin-top:15px;
+    font-size:22px;
+}
+
+.lightbox p{
+    color:white;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.close-btn{
+    position:absolute;
+    top:-45px;
+    right:0;
+    background:#f4b400;
+    color:#111;
+    border:none;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    font-size:23px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.close-btn:hover{
+    background:white;
+    transform:rotate(90deg);
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.85);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* EXPLORE SECTION */
+
+.explore-section{
+    position:relative;
+    margin:20px 8% 80px;
+    padding:65px 25px;
+    text-align:center;
+    color:white;
+    border-radius:20px;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1400")
+    center/cover;
+}
+
+.explore-section h2{
+    font-size:35px;
+    margin-bottom:15px;
+}
+
+.explore-section h2 span{
+    color:#f4b400;
+}
+
+.explore-section p{
+    max-width:650px;
+    margin:auto;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.explore-section a{
+    display:inline-block;
+    margin-top:25px;
+    padding:13px 30px;
+    background:#f4b400;
+    color:#111;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:40px;
+    transition:.3s;
+}
+
+.explore-section a:hover{
+    background:white;
+    transform:translateY(-5px);
+}
+
+/* FOOTER */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+footer p{
+    font-size:13px;
+    opacity:.8;
+}
+
+.social{
+    margin-top:10px;
+    color:#f4b400;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+    nav{
+        padding:0 3%;
+    }
+
+    nav ul{
+        gap:14px;
+    }
+
+    nav ul a{
+        font-size:12px;
+    }
+
+    .logo-text .discover,
+    .logo-text .philippines{
+        font-size:18px;
+    }
+}
+
+@media(max-width:768px){
+    nav{
+        height:auto;
+        min-height:100px;
+        padding:12px 15px;
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:13px;
+    }
+
+    nav ul a{
+        font-size:11px;
+    }
+
+    header{
+        margin-top:110px;
+        min-height:420px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+        padding:10px 15px 60px;
+    }
+
+    .gallery-item{
+        height:230px;
+    }
+
+    .gallery-overlay h3{
+        font-size:15px;
+    }
+
+    .explore-section{
+        margin:20px 5% 60px;
+    }
+}
+
+@media(max-width:520px){
+    .logo img{
+        width:42px;
+        height:42px;
+    }
+
+    .logo-text .discover,
+    .logo-text .philippines{
+        font-size:17px;
+    }
+
+    header{
+        margin-top:125px;
+        min-height:400px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery-item{
+        height:260px;
+    }
+
+    .explore-section h2{
+        font-size:27px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BACKGROUND -->
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="INDEX.HTML" class="logo">
+        <img src="logo.png" alt="Discover Philippines Logo">
+
+        <div class="logo-text">
+            <span class="discover">DISCOVER</span>
+            <span class="philippines">PHILIPPINES</span>
+        </div>
+    </a>
+
+    <ul>
+        <a href="INDEX.HTML">HOME</a>
+        <a href="ABOUT.html">ABOUT</a>
+        <a href="PLACES.html">PLACES</a>
+        <a href="CULTURE.HTML">CULTURE</a>
+        <a href="GALLERY.html" class="active">GALLERY</a>
+        <a href="BOOKING.html">BOOKING</a>
+        <a href="FEEDBACK.php">FEEDBACK</a>
+    </ul>
+</nav>
+
+<!-- HERO WITH VIDEO -->
+
+<header>
+
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+
+        <source src="videos\culture.mp4" type="video/mp4">
+
+        Your browser does not support HTML video.
+
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero">
+        <h1>Our <span>Gallery</span></h1>
+
+        <p>
+            A collection of beautiful moments, breathtaking destinations,
+            colorful festivals, and rich traditions that showcase
+            the beauty of the Philippines.
+        </p>
+    </div>
+
+</header>
+
+<!-- GALLERY TITLE -->
+
+<section class="section-title">
+    <h2>Explore Our <span>Gallery</span></h2>
+    <p>Discover the Philippines through beautiful photographs.</p>
+</section>
+
+<!-- FILTER BUTTONS -->
+
+<div class="filter-container">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="beaches">Beaches</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="festivals">Festivals</button>
+    <button class="filter-btn" data-filter="food">Food</button>
+    <button class="filter-btn" data-filter="culture">Culture</button>
+</div>
+
+<!-- GALLERY ITEMS -->
+
+<section class="gallery">
+
+    <!-- BEACHES -->
+
+    <div class="gallery-item" data-category="beaches" data-title="Saud Beach" data-location="Pagudpud, Ilocos Norte">
+        <img src="https://i.pinimg.com/originals/ec/22/76/ec2276dce0e2216e102161b854a60e1e.png" alt="Saud Beach">
+        <div class="gallery-overlay">
+            <h3>Saud Beach</h3>
+            <p>📍 Pagudpud, Ilocos Norte</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="beaches" data-title="White Island" data-location="Camiguin">
+        <img src="https://i1.wp.com/www.projectlupad.com/wp-content/uploads/2018/07/Captivating-White-Island-in-Camiguin-Copyright-to-Project-LUPAD-6.jpg?resize=1280%2C714&ssl=1" alt="White Island">
+        <div class="gallery-overlay">
+            <h3>White Island</h3>
+            <p>📍 Camiguin</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="beaches" data-title="Alona Beach" data-location="Panglao, Bohol">
+        <img src="https://live.staticflickr.com/8026/7226596610_c1887946e3_b.jpg" alt="Alona Beach">
+        <div class="gallery-overlay">
+            <h3>Alona Beach</h3>
+            <p>📍 Panglao, Bohol</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="beaches" data-title="El Nido" data-location="Palawan">
+        <img src="https://www.projectlupad.com/wp-content/uploads/2018/01/Spectacular-El-Nido-Palawan-Philippines-Aerial-View-Project-LUPAD.jpeg" alt="El Nido">
+        <div class="gallery-overlay">
+            <h3>El Nido</h3>
+            <p>📍 Palawan</p>
+        </div>
+    </div>
+
+    <!-- NATURE -->
+
+    <div class="gallery-item" data-category="nature" data-title="Chocolate Hills" data-location="Bohol">
+        <img src="https://i.pinimg.com/originals/76/80/5e/76805e64d99fe9ef825fbcb184ab6fb2.jpg" alt="Chocolate Hills">
+        <div class="gallery-overlay">
+            <h3>Chocolate Hills</h3>
+            <p>📍 Bohol</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="nature" data-title="Mountain Landscape" data-location="Philippines">
+        <img src="https://wallpaperaccess.com/full/3101658.jpg" alt="Mountain scenery">
+        <div class="gallery-overlay">
+            <h3>Mountain Scenery</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="nature" data-title="Tropical Forest" data-location="Philippines">
+        <img src="https://static.vecteezy.com/system/resources/previews/020/334/644/large_2x/coconut-palms-trees-and-green-plants-in-the-tropical-forest-at-island-in-thailand-photo.jpg" alt="Tropical forest">
+        <div class="gallery-overlay">
+            <h3>Tropical Forest</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="nature" data-title="Waterfall" data-location="Philippines">
+        <img src="https://www.goforlokal.com/wp/wp-content/uploads/2024/04/Aliwagwag-Falls.jpg" alt="Waterfall landscape">
+        <div class="gallery-overlay">
+            <h3>Waterfall</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <!-- FESTIVALS -->
+
+    <div class="gallery-item" data-category="festivals" data-title="Sinulog Festival" data-location="Cebu City">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.9JXhxPmYCE7Pd1GGfyDGngHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sinulog Festival">
+        <div class="gallery-overlay">
+            <h3>Sinulog Festival</h3>
+            <p>📍 Cebu City</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="festivals" data-title="Ati-Atihan Festival" data-location="Kalibo, Aklan">
+        <img src="https://www.philippinestourism.org/wp-content/uploads/2026/11/ati-atihan-tribe-shell-headdresses-kalibo.jpg" alt="Ati-Atihan Festival">
+        <div class="gallery-overlay">
+            <h3>Ati-Atihan Festival</h3>
+            <p>📍 Kalibo, Aklan</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="festivals" data-title="Colorful Celebration" data-location="Philippines">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.aL6K7JhGiJQFVZyqhrlZhwHaEL?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Colorful celebration">
+        <div class="gallery-overlay">
+            <h3>Colorful Celebration</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <!-- FOOD -->
+
+    <div class="gallery-item" data-category="food" data-title="Filipino Adobo" data-location="Traditional Filipino Cuisine">
+        <img src="https://th.bing.com/th/id/OIP.WIlAp88mX5cc3lmrzlxMOwHaEK?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Filipino Adobo">
+        <div class="gallery-overlay">
+            <h3>Filipino Cuisine</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="food" data-title="Traditional Filipino Dishes" data-location="Philippines">
+        <img src="https://th.bing.com/th/id/R.eeb0c2f9793358cafa896eed23aff104?rik=YZ%2bpyzAbU17f%2fA&riu=http%3a%2f%2f1.bp.blogspot.com%2f-rELlTQ4d1EM%2fUeuxYAtWayI%2fAAAAAAAANlc%2f9n5C0YscP2U%2fs1600%2fDSC_0033.JPG&ehk=qix8BiGbmjEz9owFhZqlux6QPUg653U48a4DPVmvbO0%3d&risl=&pid=ImgRaw&r=0" alt="Traditional Filipino dishes">
+        <div class="gallery-overlay">
+            <h3>Traditional Dishes</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="food" data-title="Filipino Street Food" data-location="Philippines">
+        <img src="https://tz-mag-media.s3.ap-southeast-1.amazonaws.com/wp-content/uploads/2020/10/30170228/14.jpg" alt="Filipino street food">
+        <div class="gallery-overlay">
+            <h3>Street Food</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <!-- CULTURE -->
+
+    <div class="gallery-item" data-category="culture" data-title="Filipino Arts" data-location="Philippines">
+        <img src="https://i.pinimg.com/originals/d0/2e/0e/d02e0e3e03c343bca99405674d89e916.jpg" alt="Filipino arts">
+        <div class="gallery-overlay">
+            <h3>Filipino Arts</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="culture" data-title="Philippine Heritage" data-location="Philippines">
+        <img src="https://th.bing.com/th/id/OIP.BwSs_68oA-5z1eyjV7-A4gHaEQ?w=297&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Philippine heritage">
+        <div class="gallery-overlay">
+            <h3>Philippine Heritage</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+    <div class="gallery-item" data-category="culture" data-title="Traditional Crafts" data-location="Philippines">
+        <img src="https://everythingzany.com/wp-content/uploads/2021/06/Weavers-of-the-Lamlifew-Village-in-Sarangani-Photo-Credit-to-Melo-Villareal-of-Out-of-Town-Blog-1024x768.jpeg" alt="Traditional crafts">
+        <div class="gallery-overlay">
+            <h3>Traditional Crafts</h3>
+            <p>📍 Philippines</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+        <button class="close-btn" id="closeLightbox" aria-label="Close popup">&times;</button>
+        <img id="lightboxImg" src="" alt="">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxLocation"></p>
+    </div>
+</div>
+
+<!-- EXPLORE SECTION -->
+
+<section class="explore-section">
+    <h2>Ready to Visit <span>The Islands</span>?</h2>
+
+    <p>
+        Plan your next trip across Luzon, Visayas, and Mindanao with curated
+        destinations, travel guides, and booking options.
+    </p>
+
+    <a href="PLACES.html">Explore Destinations</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Discover Philippines Gallery</p>
+    <div class="social">Islands • Heritage • Culture</div>
+</footer>
+
+<script>
+
+/* GALLERY ELEMENTS */
+
+const filterBtns = document.querySelectorAll(".filter-btn");
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxTitle = document.getElementById("lightboxTitle");
+const lightboxLocation = document.getElementById("lightboxLocation");
+const closeLightbox = document.getElementById("closeLightbox");
+
+/* REVEAL GALLERY ITEMS */
+
+galleryItems.forEach((item,index)=>{
+    setTimeout(()=>{
+        item.classList.add("show");
+    },index*80);
+});
+
+/* CATEGORY FILTERING */
+
+filterBtns.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        filterBtns.forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const category = btn.dataset.filter;
+
+        galleryItems.forEach(item=>{
+            const match =
+                category === "all" ||
+                item.dataset.category === category;
+
+            item.classList.toggle("hide",!match);
+        });
+    });
+});
+
+/* LIGHTBOX OPEN */
+
+galleryItems.forEach(item=>{
+    item.addEventListener("click",()=>{
+        const img = item.querySelector("img");
+
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+
+        lightboxTitle.textContent = item.dataset.title || "";
+        lightboxLocation.textContent = item.dataset.location || "";
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden","false");
+    });
+});
+
+/* LIGHTBOX CLOSE */
+
+function hideLightbox(){
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden","true");
+    lightboxImg.src = "";
+}
+
+closeLightbox.addEventListener("click",hideLightbox);
+
+lightbox.addEventListener("click",e=>{
+    if(e.target === lightbox){
+        hideLightbox();
+    }
+});
+
+document.addEventListener("keydown",e=>{
+    if(e.key === "Escape"){
+        hideLightbox();
+    }
+});
+
+</script>
+
+</body>
+</html>

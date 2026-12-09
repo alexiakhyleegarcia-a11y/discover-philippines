@@ -1,0 +1,1106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discover Philippines | Filipino Culture</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+    overflow-x: hidden;
+    animation: pageLoad 1s ease;
+}
+
+@keyframes pageLoad {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 80px;
+    z-index: 1000;
+
+    background: #111;
+    padding: 12px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.25);
+
+    animation: navDrop .8s ease both;
+}
+
+@keyframes navDrop {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+    transition: .4s;
+}
+
+.logo img:hover {
+    transform: scale(1.08);
+}
+
+.logo span {
+    color: #f4b400;
+}
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
+    padding: 8px 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f4b400;
+}
+
+/* UNDERLINE */
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #f4b400;
+    transform: translateX(-50%);
+    transition: .35s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* =====================================================
+   HERO VIDEO SECTION
+===================================================== */
+
+.hero {
+    position: relative;
+
+    height: 65vh;
+    min-height: 400px;
+    max-height: 550px;
+
+    margin-top: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
+
+    background: #111;
+    overflow: hidden;
+}
+
+/* BACKGROUND VIDEO */
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(0,0,0,.50),
+        rgba(0,0,0,.70)
+    );
+
+    z-index: 1;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    animation: titleAnimation 1.2s ease;
+}
+
+.hero h1 span {
+    color: #f4b400;
+    display: inline-block;
+    animation: textGlow 3s infinite alternate;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    animation: paragraphAnimation 1.5s ease;
+}
+
+@keyframes titleAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes paragraphAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 2px #f4b400;
+    }
+    to {
+        text-shadow: 0 0 20px #f4b400;
+    }
+}
+
+/* FLOATING CIRCLES */
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid rgba(244,180,0,.5);
+    border-radius: 50%;
+    animation: floating 7s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero::before {
+    top: 10%;
+    left: 8%;
+}
+
+.hero::after {
+    bottom: 5%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-35px) rotate(180deg);
+    }
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.intro {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.section-title span {
+    color: #d99d00;
+    display: inline-block;
+    animation: colorChange 3s infinite alternate;
+}
+
+@keyframes colorChange {
+    from { color: #d99d00; }
+    to { color: #f4b400; }
+}
+
+.intro p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.9;
+    color: #666;
+    font-size: 15px;
+}
+
+/* =====================================================
+   CULTURE SECTION
+===================================================== */
+
+.culture-section {
+    padding: 30px 8% 90px;
+}
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+/* CULTURE CARDS */
+
+.culture-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.culture-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(244,180,0,.25);
+}
+
+.image-box {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.culture-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.culture-card:hover img {
+    transform: scale(1.13);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    transition: color .3s;
+}
+
+.culture-card:hover h3 {
+    color: #d99d00;
+}
+
+.card-content p {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TAG */
+
+.tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 7px 14px;
+    background: #fff2c9;
+    color: #a77900;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.culture-card:hover .tag {
+    background: #f4b400;
+    color: #111;
+    transform: scale(1.08);
+}
+
+/* =====================================================
+   QUOTE SECTION
+===================================================== */
+
+.quote {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 85px 10%;
+    position: relative;
+    overflow: hidden;
+}
+
+.quote h2 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.quote h2 span {
+    color: #f4b400;
+}
+
+.quote p {
+    max-width: 750px;
+    margin: auto;
+    color: #ccc;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+footer span {
+    color: #f4b400;
+    animation: footerGlow 2s infinite alternate;
+}
+
+@keyframes footerGlow {
+    from { text-shadow: 0 0 2px #f4b400; }
+    to { text-shadow: 0 0 15px #f4b400; }
+}
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================================
+   BACK TO TOP
+===================================================== */
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #B4E1EB;
+    color: #3E2723;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+    transition: .3s ease;
+}
+
+#backToTop:hover {
+    background: #3E2723;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width:900px) {
+
+    .navbar {
+        padding: 12px 3%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+}
+
+/* =====================================================
+   MOBILE NAVIGATION
+===================================================== */
+
+@media(max-width:768px) {
+
+    .navbar {
+        min-height: 70px;
+        padding: 10px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+        padding: 15px 6%;
+        background: #111;
+
+        box-shadow: 0 8px 15px rgba(0,0,0,.2);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 12px 0;
+        font-size: 14px;
+    }
+
+    .nav-links a.active::after {
+        width: 45px;
+        left: 22px;
+    }
+
+    .hero {
+        margin-top: 70px;
+        height: 55vh;
+        min-height: 350px;
+        max-height: 450px;
+        padding: 35px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .culture-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero::before,
+    .hero::after {
+        width: 100px;
+        height: 100px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:480px) {
+
+    .logo {
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .intro {
+        padding: 60px 7%;
+    }
+
+    .culture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #backToTop {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="INDEX.HTML" class="logo">
+
+        <img src="logo.png" alt="Discover Philippines Logo">
+
+        <div>
+            DISCOVER <span>PHILIPPINES</span>
+        </div>
+
+    </a>
+
+    <div class="menu-toggle" id="menuToggle"
+         onclick="toggleMenu()"
+         aria-label="Toggle navigation"
+         aria-expanded="false">
+        ☰
+    </div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="INDEX.HTML">HOME</a>
+        <a href="ABOUT.html">ABOUT</a>
+        <a href="PLACES.html">PLACES</a>
+        <a href="CULTURE.HTML" class="active">CULTURE</a>
+        <a href="GALLERY.html">GALLERY</a>
+        <a href="BOOKING.html">BOOKING</a>
+        <a href="FEEDBACK.php">FEEDBACK</a>
+
+    </div>
+
+</nav>
+
+<!-- =====================================================
+     HERO VIDEO
+===================================================== -->
+
+<section class="hero">
+
+    <!-- BACKGROUND VIDEO -->
+
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+
+        <source src="videos\culture.mp4" type="video/mp4">
+
+        Your browser does not support HTML video.
+
+    </video>
+
+    <!-- DARK OVERLAY -->
+
+    <div class="hero-overlay"></div>
+
+    <!-- HERO TEXT -->
+
+    <div class="hero-content">
+
+        <h1>Filipino <span>Culture</span></h1>
+
+        <p>
+            Discover the colorful traditions, festivals, arts,
+            food, and customs that make the Philippines unique.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section class="intro reveal">
+
+    <h2 class="section-title">
+        The Beauty of <span>Filipino Culture</span>
+    </h2>
+
+    <p>
+        The Philippines is a country rich in culture and traditions.
+        Filipino culture reflects the history, beliefs, creativity,
+        and values of its people. From colorful festivals and traditional
+        dances to delicious food and beautiful clothing, these traditions
+        represent the identity and heritage of the Filipino people.
+    </p>
+
+</section>
+
+<!-- =====================================================
+     CULTURE CARDS
+===================================================== -->
+
+<section class="culture-section">
+
+    <h2 class="section-title reveal" style="text-align:center;">
+        Filipino <span>Traditions & Heritage</span>
+    </h2>
+
+    <div class="culture-grid">
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://th.bing.com/th/id/OIP.CZTjOptoF1t1shZ_lQfldQHaER?w=193&h=150&c=6&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Festival celebration">
+            </div>
+            <div class="card-content">
+                <h3>Filipino Festivals</h3>
+                <p>
+                    Festivals are colorful celebrations filled with music,
+                    dancing, costumes, and community activities. Examples
+                    include Sinulog, Ati-Atihan, and Panagbenga.
+                </p>
+                <span class="tag">Celebration</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://i.pinimg.com/originals/fa/68/80/fa688034a052bfc4dd72149f741628ad.jpg" alt="Traditional Filipino dance">
+            </div>
+            <div class="card-content">
+                <h3>Traditional Dances</h3>
+                <p>
+                    Filipino folk dances express stories and traditions.
+                    Tinikling is one of the most famous dances, featuring
+                    dancers moving between bamboo poles.
+                </p>
+                <span class="tag">Performing Arts</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://tripwordwide.com/wp-content/uploads/2025/12/ChatGPT-Image-09_23_14-31-thg-12-2025-1024x683.png" alt="Filipino food">
+            </div>
+            <div class="card-content">
+                <h3>Filipino Cuisine</h3>
+                <p>
+                    Filipino food is known for its unique flavors.
+                    Popular dishes include adobo, sinigang, pancit,
+                    lumpia, and the famous halo-halo.
+                </p>
+                <span class="tag">Food & Cuisine</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Wedding celebration">
+            </div>
+            <div class="card-content">
+                <h3>Filipino Weddings</h3>
+                <p>
+                    Traditional Filipino weddings include meaningful
+                    customs such as the veil, cord, and candle ceremonies,
+                    symbolizing unity and commitment.
+                </p>
+                <span class="tag">Traditions</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://th.bing.com/th/id/OIP.kX1t4r6LvzAKi05busv7zAHaFR?w=214&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3" alt="Filipino arts and crafts">
+            </div>
+            <div class="card-content">
+                <h3>Arts and Crafts</h3>
+                <p>
+                    Filipino creativity can be seen in weaving, pottery,
+                    wood carving, painting, and handmade decorations
+                    passed down through generations.
+                </p>
+                <span class="tag">Art & Creativity</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.5Dhro3zIAIYAWNllJlwT0AHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Christmas decorations">
+            </div>
+            <div class="card-content">
+                <h3>Christmas Traditions</h3>
+                <p>
+                    Filipinos celebrate Christmas with parols, decorations,
+                    Simbang Gabi, family gatherings, and Noche Buena.
+                </p>
+                <span class="tag">Christmas</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://barongsrus.com/wp-content/uploads/2025/05/Filipino-Clothing.webp" alt="Traditional Filipino clothing">
+            </div>
+            <div class="card-content">
+                <h3>Traditional Clothing</h3>
+                <p>
+                    The Barong Tagalog and Baro't Saya are important
+                    traditional Filipino garments that represent
+                    Filipino identity and heritage.
+                </p>
+                <span class="tag">Traditional Fashion</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://pacificlearners.co.nz/wp-content/uploads/2026/07/Who-Are-the-Pacific-People-in-NZ-and-Why-It-Matters-1500x1250.jpg" alt="Filipino family gathering">
+            </div>
+            <div class="card-content">
+                <h3>Family Values</h3>
+                <p>
+                    Family is an important part of Filipino life.
+                    Respect for elders, close family relationships,
+                    and spending time together are highly valued.
+                </p>
+                <span class="tag">Filipino Values</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://pinoyjuander.org/wp-content/uploads/2025/10/Bayanihan-Helping-Each-Other-1024x463.webp" alt="Bayanihan community spirit">
+            </div>
+            <div class="card-content">
+                <h3>Bayanihan</h3>
+                <p>
+                    Bayanihan represents the Filipino spirit of
+                    cooperation and helping one another, especially
+                    during difficult times and community activities.
+                </p>
+                <span class="tag">Community Spirit</span>
+            </div>
+        </div>
+
+        <div class="culture-card reveal">
+            <div class="image-box">
+                <img src="https://th.bing.com/th/id/OIP.ZsgKNzYb0g7WECq0RtPRAQHaEO?w=320&h=183&c=7&o=7&dpr=1.5&pid=1.7&rm=3" alt="Philippine indigenous heritage">
+            </div>
+            <div class="card-content">
+                <h3>Indigenous Heritage</h3>
+                <p>
+                    The Philippines is home to many Indigenous communities
+                    with distinct languages, traditional knowledge,
+                    music, clothing, and cultural practices.
+                </p>
+                <span class="tag">Heritage</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     QUOTE
+===================================================== -->
+
+<section class="quote reveal">
+
+    <h2>Our Culture, <span>Our Identity</span></h2>
+
+    <p>
+        Filipino culture is more than traditions and celebrations.
+        It represents our history, values, unity, and pride as a nation.
+        Wherever we go, our Filipino identity remains part of who we are.
+    </p>
+
+</section>
+
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
+<button id="backToTop"
+        onclick="scrollToTop()"
+        title="Back to Top"
+        aria-label="Back to top">
+    ↑
+</button>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+        © 2026 <span>Discover Philippines</span> |
+        Beauty of the Philippines
+    </p>
+
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+function toggleMenu() {
+
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+}
+
+/* CLOSE MENU WHEN LINK IS CLICKED */
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        document.getElementById("navLinks").classList.remove("show");
+
+        document.getElementById("menuToggle").innerHTML = "☰";
+
+        document.getElementById("menuToggle")
+            .setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+
+        element.classList.add("show");
+
+    });
+
+}
+
+/* BACK TO TOP */
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+window.addEventListener("scroll", function() {
+
+    const button = document.getElementById("backToTop");
+
+    if (window.scrollY > 300) {
+
+        button.style.display = "block";
+
+    } else {
+
+        button.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

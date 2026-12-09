@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discover Philippines | Booking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND ANIMATION */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    z-index: -1;
+    animation: float 9s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: #f4b400;
+    top: 10%;
+    left: -100px;
+}
+
+body::after {
+    background: #d99d00;
+    bottom: 0;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(80px);
+    }
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navbar {
+    width: 100%;
+    background: #111;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.logo span {
+    color: #f4b400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .3s;
+    padding: 8px 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f4b400;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f4b400;
+    transition: .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* =====================================================
+   HERO VIDEO BACKGROUND
+===================================================== */
+
+.hero {
+    position: relative;
+    height: 55vh;
+    min-height: 350px;
+    max-height: 450px;
+
+    margin-top: 78px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+    padding: 50px 20px;
+
+    overflow: hidden;
+    background: #111;
+}
+
+/* VIDEO */
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* DARK OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(0,0,0,.50),
+        rgba(0,0,0,.70)
+    );
+
+    z-index: 1;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(35px,5vw,55px);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #f4b400;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #eee;
+    line-height: 1.8;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   BOOKING SECTION
+===================================================== */
+
+.booking-section {
+    padding: 70px 7%;
+    position: relative;
+    z-index: 1;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.section-heading h2 span {
+    color: #d99d00;
+}
+
+.section-heading p {
+    color: #666;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.booking-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,.09);
+}
+
+/* LEFT SIDE */
+
+.booking-info {
+    background: #111;
+    color: white;
+    padding: 40px 30px;
+}
+
+.booking-info h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.booking-info h3 span {
+    color: #f4b400;
+}
+
+.booking-info p {
+    color: #ccc;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.info-icon {
+    width: 42px;
+    height: 42px;
+    background: #f4b400;
+    color: #111;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    font-size: 13px;
+}
+
+.info-item small {
+    color: #bbb;
+    font-size: 11px;
+}
+
+/* =====================================================
+   BOOKING FORM
+===================================================== */
+
+.booking-form {
+    padding: 40px;
+}
+
+.booking-form h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.booking-form .subtitle {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+    background: #fafafa;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d99d00;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(244,180,0,.12);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #f4b400;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 22px;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #d99d00;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(217,157,0,.25);
+}
+
+.privacy-note {
+    font-size: 10px;
+    color: #888;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 12px;
+}
+
+footer span {
+    color: #f4b400;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 900px) {
+
+    .navbar {
+        padding: 13px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 6%;
+        gap: 15px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .nav-links a.active::after {
+        width: 45px;
+        left: 22px;
+    }
+
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+
+    .booking-section {
+        padding: 45px 5%;
+    }
+
+    .booking-form {
+        padding: 25px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .booking-info {
+        padding: 30px 22px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hero {
+        height: 55vh;
+        min-height: 330px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="INDEX.HTML" class="logo">
+        <img src="logo.png" alt="Discover Philippines Logo">
+        <div>DISCOVER <span>PHILIPPINES</span></div>
+    </a>
+
+    <div class="menu-toggle"
+         id="menuToggle"
+         onclick="toggleMenu()"
+         aria-label="Toggle navigation"
+         aria-expanded="false">
+        ☰
+    </div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="INDEX.HTML">HOME</a>
+        <a href="ABOUT.html">ABOUT</a>
+        <a href="PLACES.html">PLACES</a>
+        <a href="CULTURE.HTML">CULTURE</a>
+        <a href="GALLERY.html">GALLERY</a>
+        <a href="BOOKING.html" class="active">BOOKING</a>
+        <a href="FEEDBACK.php">FEEDBACK</a>
+
+    </div>
+
+</nav>
+
+<!-- =====================================================
+     HERO VIDEO
+===================================================== -->
+
+<section class="hero">
+
+    <video class="hero-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+
+        <source src="videos\booking.mp4" type="video/mp4">
+
+        Your browser does not support HTML video.
+
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <h1>BOOK YOUR <span>ADVENTURE</span></h1>
+
+        <p>
+            Discover the beauty of the Philippines.
+            Plan your next unforgettable journey with us!
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     BOOKING SECTION
+===================================================== -->
+
+<section class="booking-section">
+
+    <div class="section-heading">
+
+        <h2>TRAVEL <span>BOOKING</span></h2>
+
+        <p>
+            Fill out the form below to submit your travel reservation request.
+        </p>
+
+    </div>
+
+    <div class="booking-container">
+
+        <!-- INFORMATION -->
+
+        <div class="booking-info">
+
+            <h3>Explore the <span>Philippines!</span></h3>
+
+            <p>
+                From beautiful beaches to breathtaking mountains,
+                experience the wonderful destinations of the Philippines.
+                Start planning your journey today!
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">🌴</div>
+                <div>
+                    <h4>Beautiful Destinations</h4>
+                    <small>Explore amazing tourist attractions.</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">✈️</div>
+                <div>
+                    <h4>Plan Your Adventure</h4>
+                    <small>Choose your preferred travel date.</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                    <h4>Discover New Places</h4>
+                    <small>Experience Filipino culture and nature.</small>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📩</div>
+                <div>
+                    <h4>Easy Booking Request</h4>
+                    <small>Submit your travel information online.</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOOKING FORM -->
+
+        <div class="booking-form">
+
+            <h3>Reservation Form</h3>
+
+            <p class="subtitle">
+                Please provide your information below.
+            </p>
+
+            <form action="save_booking.php" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group full">
+                        <label for="fullName">Full Name *</label>
+
+                        <input type="text"
+                               id="fullName"
+                               name="fullName"
+                               placeholder="Enter your full name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="example@email.com"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Number *</label>
+
+                        <input type="tel"
+                               id="contact"
+                               name="contact"
+                               placeholder="09XXXXXXXXX"
+                               maxlength="30"
+                               required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="destination">Choose Destination *</label>
+
+                        <select name="destination" id="destination" required>
+
+                            <option value="">Select a destination</option>
+
+                            <option value="Boracay Island, Aklan">Boracay Island, Aklan</option>
+                            <option value="Chocolate Hills, Bohol">Chocolate Hills, Bohol</option>
+                            <option value="El Nido, Palawan">El Nido, Palawan</option>
+                            <option value="Mayon Volcano, Albay">Mayon Volcano, Albay</option>
+                            <option value="Banaue Rice Terraces, Ifugao">Banaue Rice Terraces, Ifugao</option>
+                            <option value="White Island, Camiguin">White Island, Camiguin</option>
+                            <option value="Saud Beach, Ilocos Norte">Saud Beach, Ilocos Norte</option>
+                            <option value="Siargao Island, Surigao del Norte">Siargao Island, Surigao del Norte</option>
+                            <option value="Baguio City, Benguet">Baguio City, Benguet</option>
+                            <option value="Intramuros, Manila">Intramuros, Manila</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="travelDate">Travel Date *</label>
+
+                        <input type="date"
+                               name="travelDate"
+                               id="travelDate"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitors">Number of Visitors *</label>
+
+                        <input type="number"
+                               name="visitors"
+                               id="visitors"
+                               placeholder="Number of visitors"
+                               min="1"
+                               max="100"
+                               required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="requests">Special Requests / Additional Information</label>
+
+                        <textarea name="requests"
+                                  id="requests"
+                                  maxlength="1000"
+                                  placeholder="Write your requests here..."></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    SUBMIT BOOKING REQUEST →
+                </button>
+
+                <p class="privacy-note">
+                    Your information will be submitted for reservation processing.
+                    Booking requests are subject to confirmation.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+        © 2026 <span>DISCOVER PHILIPPINES</span>. All Rights Reserved.
+    </p>
+
+    <p>Explore • Experience • Enjoy the Philippines</p>
+
+</footer>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+}
+
+/* CLOSE MENU AFTER CLICKING A LINK */
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navLinks").classList.remove("show");
+
+        document.getElementById("menuToggle").innerHTML = "☰";
+
+        document.getElementById("menuToggle")
+            .setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+/* PREVENT PAST TRAVEL DATES */
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("travelDate").min = localToday;
+
+</script>
+
+</body>
+</html>
